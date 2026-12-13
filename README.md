@@ -52,6 +52,8 @@ Each triage row has an **Expiry** cell with SSL and domain days left (`SSL 62d Â
 
 A GitHub Actions workflow (`.github/workflows/triage-alerts.yml`) calls `GET /api/cron/alerts` every 5 minutes (GitHub may delay scheduled runs by a few minutes).
 
+**Currently off:** the schedule is commented out until the secrets and env vars below are set; the workflow only runs by hand (Actions tab -> "Triage alerts" -> Run workflow). To turn alerts on, set them and restore the `schedule:` block in the workflow file.
+
 - **When it emails you:** a site's overall status is FAIL on **2 consecutive runs** (filters one-off blips), and again when it recovers. Grey "no data", amber warnings and unconfigured parts never alert. One email per run batches all alerts.
 - **If the email can't be sent**, nothing is lost: the alert is retried on the next run (delivery is at-least-once, so a rare duplicate is possible if the database write fails right after a send).
 - **State:** the last status per site is kept in a Postgres table `alert_state` (created automatically). Without `DATABASE_URL` the endpoint refuses to run, so it can never spam you.
