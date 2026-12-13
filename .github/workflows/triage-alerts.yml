@@ -1,10 +1,15 @@
 name: Triage alerts
 
-# Calls the app's alert endpoint every 5 minutes. A non-2xx response fails this job,
-# so GitHub emails you if the alert pipeline itself is broken.
+# Calls the app's alert endpoint. A non-2xx response fails this job.
+#
+# The 5-minute schedule is off: the repo secrets (ALERT_CRON_SECRET,
+# ALERT_APP_URL) and the host env vars (CRON_SECRET, DATABASE_URL,
+# RESEND_API_KEY, ALERT_EMAIL_FROM, ALERT_EMAIL_TO) were never set, so every
+# scheduled run failed. Run it by hand from the Actions tab, or put the
+# schedule back once those are in place:
+#   schedule:
+#     - cron: '*/5 * * * *'
 on:
-  schedule:
-    - cron: '*/5 * * * *'
   workflow_dispatch:
 
 concurrency:
